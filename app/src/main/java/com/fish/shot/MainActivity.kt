@@ -28,6 +28,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -107,10 +108,19 @@ class MainActivity : ComponentActivity() {
     private fun App() {
         var tab by remember { mutableIntStateOf(0) }
         var page by remember { mutableStateOf(Page.Tools) }
+        val stack = remember { mutableStateListOf<Page>() }
         val dark = isSystemInDarkTheme()
 
+        fun open(next: Page) {
+            stack.add(page)
+            page = next
+        }
+        fun back() {
+            page = if (stack.isNotEmpty()) stack.removeAt(stack.lastIndex) else Page.Tools
+        }
+
         BackHandler(enabled = page != Page.Tools && page != Page.Settings) {
-            page = Page.Tools
+            back()
         }
 
         val title = when (page) {
@@ -151,7 +161,7 @@ class MainActivity : ComponentActivity() {
                         color = Color.Transparent,
                         navigationIcon = {
                             if (page == Page.Shot || page == Page.Record || page == Page.About || page == Page.License) {
-                                IconButton(onClick = { page = Page.Tools }) {
+                                IconButton(onClick = { back() }) {
                                     Icon(
                                         imageVector = MiuixIcons.Symbol.Back.toImageVector(),
                                         contentDescription = "返回",
@@ -166,13 +176,13 @@ class MainActivity : ComponentActivity() {
                         FloatingNavigationBar {
                             FloatingNavigationBarItem(
                                 selected = tab == 0,
-                                onClick = { tab = 0; page = Page.Tools },
+                                onClick = { tab = 0; stack.clear(); page = Page.Tools },
                                 icon = MiuixIcons.Symbol.HomeFill.toImageVector(),
                                 label = "工具",
                             )
                             FloatingNavigationBarItem(
                                 selected = tab == 1,
-                                onClick = { tab = 1; page = Page.Settings },
+                                onClick = { tab = 1; stack.clear(); page = Page.Settings },
                                 icon = MiuixIcons.Symbol.SettingsFill.toImageVector(),
                                 label = "设置",
                             )
@@ -188,11 +198,11 @@ class MainActivity : ComponentActivity() {
                         .verticalScroll(rememberScrollState()),
                 ) {
                     when (page) {
-                        Page.Tools -> ToolsPage { page = it }
+                        Page.Tools -> ToolsPage { open(it) }
                         Page.Shot -> ShotPage()
                         Page.Record -> RecordPage()
-                        Page.Settings -> SettingsPage { page = Page.About }
-                        Page.About -> AboutPage { page = Page.License }
+                        Page.Settings -> SettingsPage { open(Page.About) }
+                        Page.About -> AboutPage { open(Page.License) }
                         Page.License -> LicensePage()
                     }
                     Spacer(modifier = Modifier.height(24.dp))
@@ -361,7 +371,7 @@ class MainActivity : ComponentActivity() {
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "v2.9",
+                text = "v3.0",
                 fontSize = 15.sp,
                 color = Color(0xFF6B6B7B),
                 textAlign = TextAlign.Center,
