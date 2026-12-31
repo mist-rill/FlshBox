@@ -6,7 +6,7 @@
 
 有些 App 的页面按系统截图键会弹出「由于应用限制，该页面无法截屏」，录屏录出来是黑的。这类页面在系统里叫 FLAG_SECURE 保护页面，银行、支付、部分视频和考试类 App 常用。
 
-现成的解法要么要 root，要么是英文界面看不懂。FishBox 的思路是借 [Shizuku](https://shizuku.rikka.app/) 的权限：Shizuku 用无线调试启动一次，就能拿到接近系统级的调用能力，不用 root。FishBox 通过 Shizuku 经 system_server 截取受保护的画面层（secure layers），所以保护页面也能截下来。
+常见解法要 root。FishBox 的思路是借 [Shizuku](https://shizuku.rikka.app/) 的权限：Shizuku 用无线调试启动一次，就能拿到接近系统级的调用能力，不用 root。FishBox 通过 Shizuku 经 system_server 截取受保护的画面层（secure layers），所以保护页面也能截下来。
 
 录屏同理：系统录屏拿到的是画面流，保护页面会被涂黑；FishBox 改成一帧一帧硬截再拼成 MP4，保护页面就录得进去了，代价是帧率低、没声音。
 
