@@ -1,0 +1,8 @@
+*.keystore
+local.properties
+gradle-8.9/
+gradle.zip
+sdk/
+app/build/
+build/
+.gradle/
