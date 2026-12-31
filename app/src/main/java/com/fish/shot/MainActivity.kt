@@ -329,7 +329,7 @@ class MainActivity : ComponentActivity() {
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "v2.5",
+                text = "v2.6",
                 fontSize = 15.sp,
                 color = Color(0xFF6B6B7B),
                 textAlign = TextAlign.Center,
