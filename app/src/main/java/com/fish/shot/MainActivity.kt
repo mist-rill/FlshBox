@@ -49,8 +49,8 @@ import top.yukonga.miuix.kmp.basic.Button
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.IconButton
-import top.yukonga.miuix.kmp.basic.NavigationBar
-import top.yukonga.miuix.kmp.basic.NavigationBarItem
+import top.yukonga.miuix.kmp.basic.FloatingNavigationBar
+import top.yukonga.miuix.kmp.basic.FloatingNavigationBarItem
 import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.basic.Text
@@ -122,13 +122,19 @@ class MainActivity : ComponentActivity() {
             Page.License -> "开源协议"
         }
 
-        val gradient = if (dark) {
-            Brush.verticalGradient(
-                listOf(Color(0xFF2A2438), Color(0xFF1E1B2E), Color(0xFF16141F)),
-            )
+        val gradient = if (page == Page.About || page == Page.License) {
+            if (dark) {
+                Brush.verticalGradient(
+                    listOf(Color(0xFF2A2438), Color(0xFF1E1B2E), Color(0xFF16141F)),
+                )
+            } else {
+                Brush.verticalGradient(
+                    listOf(Color(0xFFF6D9E8), Color(0xFFE4DFF7), Color(0xFFD9E8F7)),
+                )
+            }
         } else {
             Brush.verticalGradient(
-                listOf(Color(0xFFF6D9E8), Color(0xFFE4DFF7), Color(0xFFD9E8F7)),
+                listOf(MiuixTheme.colorScheme.background, MiuixTheme.colorScheme.background),
             )
         }
 
@@ -157,14 +163,14 @@ class MainActivity : ComponentActivity() {
                 },
                 bottomBar = {
                     if (page == Page.Tools || page == Page.Settings) {
-                        NavigationBar(color = Color.Transparent) {
-                            NavigationBarItem(
+                        FloatingNavigationBar {
+                            FloatingNavigationBarItem(
                                 selected = tab == 0,
                                 onClick = { tab = 0; page = Page.Tools },
                                 icon = MiuixIcons.Symbol.HomeFill.toImageVector(),
                                 label = "工具",
                             )
-                            NavigationBarItem(
+                            FloatingNavigationBarItem(
                                 selected = tab == 1,
                                 onClick = { tab = 1; page = Page.Settings },
                                 icon = MiuixIcons.Symbol.SettingsFill.toImageVector(),
@@ -355,7 +361,7 @@ class MainActivity : ComponentActivity() {
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "v2.8",
+                text = "v2.9",
                 fontSize = 15.sp,
                 color = Color(0xFF6B6B7B),
                 textAlign = TextAlign.Center,
