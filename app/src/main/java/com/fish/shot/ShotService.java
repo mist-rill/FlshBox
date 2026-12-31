@@ -300,7 +300,8 @@ public class ShotService extends Service {
                 if (!recording) {
                     recordName = "rec_" + new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(new Date()) + ".mp4";
                     recordTmp = "/data/local/tmp/" + recordName;
-                    String r = connectRecorder().startRecord(recordTmp, 15);
+                    int fps = getSharedPreferences("fishbox", MODE_PRIVATE).getInt("record_fps", 15);
+                    String r = connectRecorder().startRecord(recordTmp, fps);
                     if ("ok".equals(r) || "already".equals(r)) {
                         recording = true;
                         recordingState = true;

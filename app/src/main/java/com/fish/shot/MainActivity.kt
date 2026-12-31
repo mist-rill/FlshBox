@@ -267,10 +267,36 @@ class MainActivity : ComponentActivity() {
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    text = "两种录法本身一样：一帧帧截受保护画面拼成视频，15 帧、无声音，禁录屏的页面也能录。区别只在怎么开、怎么停——悬浮窗顺手，还能顺带截图；快捷栏桌面干净，不用先开悬浮窗。录像都存相册 Movies/FishBox。",
+                    text = "两种录法本身一样：一帧帧截受保护画面拼成视频，无声音，禁录屏的页面也能录。区别只在怎么开、怎么停——悬浮窗顺手，还能顺带截图；快捷栏桌面干净，不用先开悬浮窗。录像都存相册 Movies/FishBox。",
                     fontSize = 14.sp,
                     color = Color(0xFF8A8A96),
                     lineHeight = 24.sp,
+                )
+            }
+        }
+    
+        Spacer(modifier = Modifier.height(16.dp))
+        SmallTitle(text = "录屏帧率")
+        Card(modifier = Modifier.fillMaxWidth()) {
+            var fps by remember {
+                mutableIntStateOf(
+                    getSharedPreferences("fishbox", MODE_PRIVATE).getInt("record_fps", 15),
+                )
+            }
+            listOf(10, 15, 20, 24, 30).forEach { value ->
+                ArrowPreference(
+                    title = "$value 帧",
+                    summary = when {
+                        value == fps -> "当前使用"
+                        value <= 15 -> "省电，文件小"
+                        value >= 30 -> "最流畅，截不过来时实际帧率会低一些"
+                        else -> "更流畅，文件更大"
+                    },
+                    onClick = {
+                        fps = value
+                        getSharedPreferences("fishbox", MODE_PRIVATE)
+                            .edit().putInt("record_fps", value).apply()
+                    },
                 )
             }
         }
@@ -329,7 +355,7 @@ class MainActivity : ComponentActivity() {
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "v2.7",
+                text = "v2.8",
                 fontSize = 15.sp,
                 color = Color(0xFF6B6B7B),
                 textAlign = TextAlign.Center,
